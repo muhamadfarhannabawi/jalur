@@ -1,0 +1,72 @@
+/* ======================
+   HAMBURGER MENU
+====================== */
+.menu-toggle{
+  display:none;
+  flex-direction:column;
+  gap:6px;
+  cursor:pointer;
+}
+
+.menu-toggle span{
+  width:28px;
+  height:3px;
+  background:#f5c542; /* KUNING */
+  border-radius:6px;
+  transition:.3s;
+}
+
+/* ANIMASI SAAT AKTIF */
+.menu-toggle.active span:nth-child(1){
+  transform:rotate(45deg) translate(5px,5px);
+}
+.menu-toggle.active span:nth-child(2){
+  opacity:0;
+}
+.menu-toggle.active span:nth-child(3){
+  transform:rotate(-45deg) translate(6px,-6px);
+}
+
+/* ======================
+   RESPONSIVE NAV
+====================== */
+@media(max-width:768px){
+
+  nav{
+    position:absolute;
+    top:70px;
+    right:0;
+    width:100%;
+    background:rgba(15,15,15,.95);
+    backdrop-filter:blur(12px);
+    display:none;
+    border-top:1px solid rgba(255,255,255,.05);
+  }
+
+  nav ul{
+    flex-direction:column;
+    padding:30px;
+    gap:22px;
+  }
+
+  nav.active{
+    display:block;
+    animation:slideDown .4s ease;
+  }
+
+  .menu-toggle{
+    display:flex;
+  }
+}
+
+/* ANIMASI DROPDOWN */
+@keyframes slideDown{
+  from{
+    opacity:0;
+    transform:translateY(-10px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}

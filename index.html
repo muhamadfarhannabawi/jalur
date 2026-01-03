@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jalur Singgah | Coffee & Angkringan</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS UTAMA -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+    body{background:#0f0f0f;color:#eee}
+    a{text-decoration:none;color:inherit}
+
+    header{position:fixed;top:0;width:100%;z-index:100;background:rgba(15,15,15,.75);backdrop-filter:blur(10px)}
+    .nav{max-width:1200px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:18px 30px}
+    .logo{font-size:1.4rem;font-weight:700;color:#c27c3c}
+    nav ul{display:flex;gap:30px;list-style:none}
+    nav ul li a{color:#ddd;font-weight:500;transition:.3s}
+    nav ul li a:hover{color:#c27c3c}
+
+    .hero{min-height:100vh;background:linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.85)),url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;display:flex;align-items:center}
+    .hero-content{max-width:1200px;margin:auto;padding:0 30px}
+    .hero h1{font-size:3.5rem;font-weight:700;margin-bottom:20px}
+    .hero h1 span{color:#c27c3c}
+    .hero p{max-width:650px;color:#ccc;line-height:1.8;margin-bottom:25px}
+    .btn{padding:14px 34px;border-radius:50px;background:#c27c3c;color:#111;font-weight:600}
+
+    .status{margin-bottom:10px;font-weight:600}
+    .open{color:#25D366}
+    .closed{color:#ff4d4d}
+
+    .open-hours{font-size:.9rem;color:#aaa;margin-bottom:25px}
+    .open-hours li{margin-bottom:4px}
+
+    section{padding:110px 30px}
+    .container{max-width:1200px;margin:auto}
+    .title{text-align:center;margin-bottom:60px}
+    .title h2{font-size:2.5rem;color:#c27c3c}
+    .title p{color:#aaa;margin-top:10px}
+
+    .menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:35px}
+    .menu-card{background:#151515;border-radius:25px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.6);transition:.4s}
+    .menu-card:hover{transform:translateY(-8px)}
+    .menu-card img{width:100%;height:200px;object-fit:cover}
+    .menu-card div{padding:22px}
+    .menu-card span{color:#c27c3c;font-weight:600}
+
+    .slider{position:relative;max-width:900px;margin:auto}
+    .slider img{width:100%;border-radius:25px;display:none;box-shadow:0 20px 45px rgba(0,0,0,.6)}
+    .slider img.active{display:block}
+
+    .rating-box{max-width:500px;margin:40px auto}
+    .rate{display:flex;align-items:center;gap:15px;margin-bottom:12px}
+    .rate span{width:50px}
+    .bar{flex:1;height:10px;background:#333;border-radius:20px;overflow:hidden}
+    .bar div{height:100%;background:#c27c3c}
+
+    footer{background:#090909;padding:70px 30px}
+    footer .container{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:35px}
+    footer h3{color:#c27c3c;margin-bottom:15px}
+    footer p{color:#aaa;font-size:.9rem}
+    .copy{text-align:center;margin-top:50px;color:#666;font-size:.85rem}
+
+    .wa-btn{position:fixed;right:25px;bottom:25px;width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;box-shadow:0 10px 25px rgba(0,0,0,.4);z-index:999}
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+  <div class="logo">Jalur Singgah</div>
+
+  <nav id="navMenu">
+    <ul>
+      <li><a href="#home">Beranda</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#gallery">Galeri</a></li>
+      <li><a href="#rating">Rating</a></li>
+      <li><a href="#contact">Kontak</a></li>
+    </ul>
+  </nav>
+
+  <!-- GARIS TIGA -->
+  <div class="menu-toggle" id="menuToggle">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</div>
+
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div id="status" class="status"></div>
+    <ul class="open-hours">
+      <li>Sabtu : 16.00 – 23.00</li>
+      <li>Minggu : 16.00 – 00.00</li>
+      <li>Senin : 16.00 – 23.00</li>
+      <li>Selasa : 16.00 – 23.00</li>
+      <li>Rabu : 16.00 – 23.00</li>
+      <li>Kamis : 16.00 – 23.00</li>
+      <li>Jumat : 16.00 – 23.00</li>
+    </ul>
+    <h1>Nongkrong Santai <span>Ala Jogja</span></h1>
+    <p>Jalur Singgah menghadirkan kopi berkualitas, angkringan khas, dan suasana nyaman di Sepatan.</p>
+    <a href="#menu" class="btn">Explore Menu</a>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="container">
+    <div class="title"><h2>Menu Favorit</h2><p>Best seller pelanggan</p></div>
+    <div class="menu-grid">
+      <div class="menu-card"><img src="https://images.unsplash.com/photo-1511920170033-f8396924c348"><div><h4>Es Kopi Susu</h4><span>Favorit</span></div></div>
+      <div class="menu-card"><img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0"><div><h4>Kopi Gayo</h4><span>Single Origin</span></div></div>
+      <div class="menu-card"><img src="https://images.unsplash.com/photo-1542990253-0c76a1f2a3aa"><div><h4>Wedang Jahe</h4><span>Hangat</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="container">
+    <div class="title"><h2>Galeri Café</h2><p>Suasana Jalur Singgah</p></div>
+    <div class="slider">
+      <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb" class="active">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085">
+      <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0">
+    </div>
+  </div>
+</section>
+
+<section id="rating">
+  <div class="container">
+    <div class="title"><h2>Rating Pengunjung</h2><p>⭐ 4.7 dari 227 ulasan Google Maps</p></div>
+    <div class="rating-box">
+      <div class="rate"><span>5 ⭐</span><div class="bar"><div style="width:85%"></div></div></div>
+      <div class="rate"><span>4 ⭐</span><div class="bar"><div style="width:10%"></div></div></div>
+      <div class="rate"><span>3 ⭐</span><div class="bar"><div style="width:3%"></div></div></div>
+      <div class="rate"><span>2 ⭐</span><div class="bar"><div style="width:1%"></div></div></div>
+      <div class="rate"><span>1 ⭐</span><div class="bar"><div style="width:1%"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="maps">
+  <div class="container">
+    <div class="title"><h2>Lokasi</h2><p>Jl. Raya Mauk No.10, Sepatan</p></div>
+    <iframe src="https://www.google.com/maps?q=Jl.%20Raya%20Mauk%20No.10%20Sepatan&output=embed" width="100%" height="380" style="border-radius:25px;border:0"></iframe>
+  </div>
+</section>
+
+<a href="https://wa.me/628811205935?text=Halo%20Jalur%20Singgah,%20saya%20ingin%20order" target="_blank" class="wa-btn">💬</a>
+
+<footer id="contact">
+  <div class="container">
+    <div><h3>Jalur Singgah</h3><p>16.00 – 23.00 (Minggu sampai 00.00)</p></div>
+    <div><h3>Alamat</h3><p>Sepatan, Tangerang</p></div>
+  </div>
+  <div class="copy">© 2026 Jalur Singgah</div>
+</footer>
+
+<script>
+  const statusEl=document.getElementById('status');
+  const now=new Date();
+  const d=now.getDay();
+  const h=now.getHours();
+  const hours={0:{o:16,c:24},1:{o:16,c:23},2:{o:16,c:23},3:{o:16,c:23},4:{o:16,c:23},5:{o:16,c:23},6:{o:16,c:23}};
+  if(h>=hours[d].o&&h<hours[d].c){statusEl.innerHTML='🟢 <b>Buka Sekarang</b>';statusEl.className='status open'}else{statusEl.innerHTML='🔴 <b>Tutup</b><br>Buka pukul 16.00';statusEl.className='status closed'}
+
+  let i=0;const slides=document.querySelectorAll('.slider img');
+  setInterval(()=>{slides[i].classList.remove('active');i=(i+1)%slides.length;slides[i].classList.add('active')},3000);
+</script>
+<script>
+  const toggle = document.getElementById('menuToggle');
+  const nav = document.getElementById('navMenu');
+
+  toggle.addEventListener('click', () => {
+    nav.classList.toggle('active');
+  });
+</script>
+
+
+</body>
+</html>
